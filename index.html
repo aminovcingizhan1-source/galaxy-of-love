@@ -75,8 +75,7 @@ const words=[
 ];
 
 
-function makeText(value){
-
+function makeText(value, glow=16){
     const c=document.createElement('canvas');
 
     c.width=512;
@@ -89,7 +88,7 @@ function makeText(value){
     ctx.textBaseline='middle';
 
     ctx.shadowColor='#d58aff';
-    ctx.shadowBlur=16;
+    ctx.shadowBlur=glow;
 
     ctx.fillStyle='white';
     ctx.fillText(value,256,50);
@@ -140,8 +139,7 @@ for(let i=0;i<320;i++){
         Math.floor(Math.random()*words.length)
     ];
 
-    const s=makeText(word);
-
+    const s=makeText(word, 30-t*14);
     s.position.set(x,y,z);
 
     s.material.opacity=.85+Math.random()*.15;
@@ -162,8 +160,8 @@ for(let i=0;i<24;i++){
         Math.floor(Math.random()*words.length)
     ];
 
-    const s=makeText(word);
-
+    const s=makeText(word, 34);
+  
     s.position.set(
         Math.cos(a)*r,
         (Math.random()-.5)*1,
