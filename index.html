@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universe of Love ❤️</title>
+<style>
+body{margin:0;overflow:hidden;background:#02030c}
+canvas{display:block}
+#title{
+position:fixed;top:20px;width:100%;
+text-align:center;color:white;
+font:20px Arial;letter-spacing:3px;
+pointer-events:none;text-shadow:0 0 15px violet
+}
+#hint{
+position:fixed;bottom:20px;width:100%;
+text-align:center;color:#cbb5e9;
+font:12px Arial;pointer-events:none
+}
+</style>
+</head>
+<body>
+<div id="title">UNIVERSE OF LOVE ❤️</div>
+<div id="hint">TOUCH TO ROTATE · PINCH TO ZOOM</div>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x02030c);
+
+const camera=new THREE.PerspectiveCamera(
+60,innerWidth/innerHeight,0.1,1000);
+camera.position.set(0,45,105);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.minDistance=12;
+controls.maxDistance=180;
+
+const galaxy=new THREE.Group();
+scene.add(galaxy);
+
+const words=[
+"Я люблю тебя","I love you","Je t'aime","Te amo",
+"Ti amo","Ich liebe dich","Eu te amo","愛してる",
+"사랑해","我爱你","أحبك","Seni seviyorum",
+"Я тебе кохаю","Mahal kita","Ik hou van jou",
+"Kocham cię","Σ' αγαπώ","Jag älskar dig",
+"Nakupenda","Volim te","Te iubesc",
+"Amo-te","Aroha ahau ki a koe",
+"Minä rakastan sinua","T'estimo",
+"Jeg elsker deg","Ljubim te","Ma armastan sind",
+"Ngiyakuthanda","Rwy'n dy garu di"
+];
+
+function makeText(value){
+ const c=document.createElement('canvas');
+ c.width=512;c.height=100;
+ const ctx=c.getContext('2d');
+ ctx.font='bold 34px Arial';
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.shadowColor='#d58aff';
+ ctx.shadowBlur=20;
+ ctx.fillStyle='white';
+ ctx.fillText(value,256,50);
+ const tex=new THREE.CanvasTexture(c);
+ tex.colorSpace=THREE.SRGBColorSpace;
+ const mat=new THREE.SpriteMaterial({
+ map:tex,transparent:true,depthWrite:false
+ });
+ const s=new THREE.Sprite(mat);
+ s.scale.set(Math.max(4,value.length*.28),.85,1);
+ return s;
+}
+
+// ПЛОТНАЯ СПИРАЛЬНАЯ ГАЛАКТИКА
+
+for(let i=0;i<650;i++){
+ const arm=i%4;
+ const t=Math.random();
+ const r=2+t*42;
+ const a=arm*Math.PI/2+t*8.5+
+ (Math.random()-.5)*.32;
+
+ const x=Math.cos(a)*r;
+ const z=Math.sin(a)*r;
+ const y=(Math.random()-.5)*3;
+
+ const word=words[Math.floor(Math.random()*words.length)];
+ const s=makeText(word);
+ s.position.set(x,y,z);
+ s.material.opacity=.8+Math.random()*.2;
+ galaxy.add(s);
+}
+
+// ЯРКОЕ ЯДРО
+
+for(let i=0;i<100;i++){
+ const a=Math.random()*Math.PI*2;
+ const r=Math.random()*8;
+ const s=makeText(words[Math.floor(Math.random()*words.length)]);
+ s.position.set(
+ Math.cos(a)*r,
+ (Math.random()-.5)*2,
+ Math.sin(a)*r
+ );
+ galaxy.add(s);
+}
+
+// ЗВЁЗДЫ
+
+const positions=[];
+for(let i=0;i<4000;i++){
+ positions.push(
+ (Math.random()-.5)*400,
+ (Math.random()-.5)*250,
+ (Math.random()-.5)*400
+ );
+}
+const geo=new THREE.BufferGeometry();
+geo.setAttribute('position',
+new THREE.Float32BufferAttribute(positions,3));
+const stars=new THREE.Points(geo,
+new THREE.PointsMaterial({
+color:0xffffff,size:.5,transparent:true,opacity:.8
+}));
+scene.add(stars);
+
+scene.add(new THREE.AmbientLight(0xffffff,1.5));
+const light=new THREE.PointLight(0xb77bff,4,150);
+light.position.set(0,10,0);
+scene.add(light);
+
+// ВРАЩЕНИЕ
+
+function animate(){
+ requestAnimationFrame(animate);
+ galaxy.rotation.y+=.00035;
+ stars.rotation.y-=.00003;
+ controls.update();
+ renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
