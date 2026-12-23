@@ -95,40 +95,64 @@ function makeText(value){
  return s;
 }
 
+
 // ПЛОТНАЯ СПИРАЛЬНАЯ ГАЛАКТИКА
 
 for(let i=0;i<650;i++){
- const arm=i%4;
- const t=Math.random();
- const r=2+t*42;
- const a=arm*Math.PI/2+t*8.5+
- (Math.random()-.5)*.32;
 
- const x=Math.cos(a)*r;
- const z=Math.sin(a)*r;
- const y=(Math.random()-.5)*3;
+    const arm=i%4;
 
- const word=words[Math.floor(Math.random()*words.length)];
- const s=makeText(word);
- s.position.set(x,y,z);
- s.material.opacity=.8+Math.random()*.2;
- galaxy.add(s);
+    // Распределение слов по спиральным рукавам
+    const t=Math.pow(Math.random(),1.35);
+
+    const r=2+t*38;
+
+    const a=arm*Math.PI/2+t*8.5+
+    (Math.random()-.5)*.22;
+
+    const x=Math.cos(a)*r;
+    const z=Math.sin(a)*r;
+
+    const y=(Math.random()-.5)*2.2;
+
+    const word=words[
+        Math.floor(Math.random()*words.length)
+    ];
+
+    const s=makeText(word);
+
+    s.position.set(x,y,z);
+
+    s.material.opacity=.85+Math.random()*.15;
+
+    galaxy.add(s);
 }
 
-// ЯРКОЕ ЯДРО
 
-for(let i=0;i<100;i++){
- const a=Math.random()*Math.PI*2;
- const r=Math.random()*8;
- const s=makeText(words[Math.floor(Math.random()*words.length)]);
- s.position.set(
- Math.cos(a)*r,
- (Math.random()-.5)*2,
- Math.sin(a)*r
- );
- galaxy.add(s);
+// ЯРКОЕ И ПЛОТНОЕ ЯДРО
+
+for(let i=0;i<140;i++){
+
+    const a=Math.random()*Math.PI*2;
+
+    const r=Math.pow(Math.random(),2)*7;
+
+    const s=makeText(
+        words[Math.floor(Math.random()*words.length)]
+    );
+
+    s.position.set(
+        Math.cos(a)*r,
+        (Math.random()-.5)*1.5,
+        Math.sin(a)*r
+    );
+
+    s.material.opacity=.9;
+
+    galaxy.add(s);
 }
 
+  
 // ЗВЁЗДЫ
 
 const positions=[];
